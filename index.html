@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>8 Görsel Eleme</title>
+<style>
+  body { text-align:center; font-family:Arial; }
+  img {
+    width: 220px;
+    margin: 20px;
+    cursor: pointer;
+    border: 3px solid transparent;
+  }
+  img:hover { border: 3px solid black; }
+</style>
+</head>
+
+<body>
+
+<h2 id="title">Hangisi daha iyi?</h2>
+
+<div id="game"></div>
+
+<script>
+let images = [
+  "images/1.jpg","images/2.jpg","images/3.jpg","images/4.jpg",
+  "images/5.jpg","images/6.jpg","images/7.jpg","images/8.jpg"
+];
+
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+function nextRound() {
+  if (images.length === 1) {
+    document.getElementById("game").innerHTML =
+      `<h1>Kazanan</h1><img src="${images[0]}">`;
+    return;
+  }
+
+  shuffle(images);
+  let a = images.pop();
+  let b = images.pop();
+
+  document.getElementById("game").innerHTML = `
+    <img src="${a}" onclick="pick('${a}')">
+    <img src="${b}" onclick="pick('${b}')">
+  `;
+}
+
+function pick(winner) {
+  images.unshift(winner);
+  nextRound();
+}
+
+nextRound();
+</script>
+
+</body>
+</html>
